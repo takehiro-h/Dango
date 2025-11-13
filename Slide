@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dango プロジェクト提案 (最終版)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. THE SETUP */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Main app background color */
+            background-color: #F0F4F8; 
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px 0;
+            place-items: center;
+        }
+
+        .slide-container {
+            align-items: center;
+            /* Match app's card/element background, slightly darker than body */
+            background-color: #FFFFFF; 
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Softer shadow */
+            display: flex;
+            flex-direction: column;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+        }
+
+        /* 1.1 BACKGROUND STYLING */
+        .slide-container::before {
+            content: '';
+            height: 100%;
+            left: 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 0;
+            background: none; 
+        }
+
+        .slide-container>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 2. CONSISTENT TYPOGRAPHY */
+        /* Headings Font: Poppins */
+        .slide-container h1,
+        .slide-container h2,
+        .slide-container h3 {
+            color: #2D3748; /* Main app text color */
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        /* Body Text Font: Lato */
+        .slide-container p,
+        .slide-container li,
+        .slide-container .subtitle,
+        .slide-container .number-label,
+        .slide-container .legend li,
+        .slide-container .chart-summary,
+        .slide-container .bar .label,
+        .slide-container th,
+        .slide-container td,
+        .slide-container .alternating-text-tile p {
+            color: #4A5568; /* Slightly lighter text for body */
+            font-family: 'Lato', sans-size;
+        }
+
+        /* Consistent Font Sizes */
+        .slide-container h1 {
+            font-size: 70px;
+        }
+
+        .slide-container .slide-title {
+            font-size: 40px;
+            font-weight: 400;
+            margin-bottom: 40px;
+            text-align: left;
+            width: 100%;
+            color: #2D3748;
+        }
+
+        .slide-container h3 {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            /* App accent color */
+            color: #3182CE; 
+        }
+
+        .slide-container p,
+        .slide-container li,
+        .slide-container .subtitle,
+        .slide-container .legend li,
+        .slide-container .chart-summary,
+        .slide-container .bar .label,
+        .slide-container th,
+        .slide-container td,
+        .slide-container .alternating-text-tile p {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .slide-container .subtitle {
+            font-size: 24px;
+            font-weight: 400;
+            margin: 20px auto;
+            color: #718096; /* Softer gray for subtitle */
+        }
+
+        .slide-container .content-area {
+            align-items: center;
+            display: flex;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* 3. LAYOUT DEFINITIONS */
+
+        /* Title_Slide (Used by Full_Background_Image) */
+        .title-layout {
+            text-align: center;
+        }
+
+        /* Two_Column_Tiled_Text */
+        .two-column {
+            align-items: flex-start;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 100%;
+        }
+
+        .two-column.tiled {
+            align-items: stretch;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        .two-column.tiled>div {
+            /* Match app's light background for tiles, subtle border */
+            background-color: #F7FAFC; 
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .two-column.tiled h3 {
+            color: #3182CE; /* App accent color */
+            font-size: 28px;
+        }
+
+        .two-column.tiled p {
+            color: #4A5568;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        .two-column.tiled .subtitle-line {
+            font-weight: 700;
+            color: #2D3748;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .two-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            text-align: left;
+        }
+
+        .two-column li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .two-column li::before {
+            content: '•';
+            color: #3182CE;
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Tiled_Text_With_Icons */
+        .tiled-content {
+            align-items: stretch;
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .tile {
+            align-items: center;
+            /* Match app's light background for tiles, subtle border */
+            background-color: #F7FAFC;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: flex-start;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .tile .icon {
+            color: #3182CE; /* App accent color for icons */
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .tile h3 {
+             color: #3182CE; /* App accent color for titles */
+        }
+
+        .tile p {
+            color: #4A5568;
+        }
+
+        /* Styled_Bullet_Points */
+        .bullet-list {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .bullet-list ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 50px;
+        }
+
+        .bullet-list li {
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            color: #4A5568;
+        }
+
+        .bullet-list i {
+            color: #3182CE; /* App accent color for icons */
+            font-size: 24px;
+            left: 0;
+            margin-top: 5px;
+            position: absolute;
+            text-align: center;
+            top: 0;
+        }
+
+        .bullet-list li strong {
+            color: #2D3748; /* Main app text color */
+            font-weight: 700;
+        }
+        .bullet-list li p {
+            font-size: 16px;
+            margin-top: 5px;
+            color: #718096;
+        }
+
+        /* Full_Background_Image */
+        .full-bg-image {
+            background-position: center;
+            background-size: cover;
+            padding: 0;
+        }
+
+        .full-bg-image .content-overlay {
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Lighter overlay for brighter app feel */
+            background-color: rgba(255, 255, 255, 0.85); 
+            border-radius: 8px; 
+        }
+
+        .full-bg-image h1,
+        .full-bg-image h2,
+        .full-bg-image p {
+            color: #2D3748;
+        }
+
+        /* Highlighted_Numbers */
+        .highlight-numbers-layout {
+            align-items: center;
+            display: flex;
+            gap: 80px;
+            width: 100%;
+        }
+        .highlight-numbers-layout>div:first-child {
+            flex: 0 0 40%;
+            text-align: center;
+        }
+
+        .highlight-numbers-layout .number {
+            color: #3182CE; /* App accent color */
+            font-size: 100px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1;
+        }
+
+        .highlight-numbers-layout .number-label {
+            font-size: 24px;
+            font-weight: 700;
+            color: #718096;
+        }
+
+        .highlight-numbers-layout h3 {
+            color: #2D3748;
+            font-size: 36px;
+        }
+        .highlight-numbers-layout p {
+            color: #4A5568;
+            font-size: 18px;
+        }
+        /* Custom big h3 for "Dango" */
+        .highlight-numbers-layout .custom-big-h3 {
+            color: #3182CE; /* App accent color */
+            font-size: 100px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1;
+        }
+
+
+        /* 4. CHART STYLING */
+
+        /* Bar_Chart_For_Comparisons */
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .bar {
+            align-items: center;
+            display: flex;
+            gap: 20px;
+        }
+
+        .bar .label {
+            color: #2D3748;
+            flex: 0 0 220px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .bar .bar-inner {
+            background-color: #E2E8F0; /* Lighter bar background */
+            border-radius: 8px;
+            flex-grow: 1;
+            height: 45px;
+        }
+
+        .bar .bar-fill {
+            align-items: center;
+            border-radius: 8px;
+            color: #FFFFFF; /* White text on colored bar */
+            display: flex;
+            font-size: 18px;
+            font-weight: 700;
+            height: 100%;
+            justify-content: flex-end;
+            padding-right: 15px;
+        }
+
+        .chart-summary {
+            font-style: italic;
+            margin-top: 20px;
+            max-width: 90%;
+            text-align: center;
+            color: #718096;
+        }
+
+        /* Timeline Layout */
+        .timeline-layout {
+            align-items: stretch;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .timeline-layout .timeline-line {
+            background-color: #E2E8F0; /* Lighter line */
+            height: 4px;
+            left: 0;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-2px);
+            width: 100%;
+            z-index: 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            text-align: center;
+            width: 23%;
+        }
+
+        .timeline-item::after {
+            background-color: #FFFFFF; /* Match slide background */
+            border-radius: 50%;
+            border: 4px solid #3182CE; /* App accent color */
+            content: '';
+            height: 20px;
+            left: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            z-index: 1;
+        }
+
+        .timeline-item .content-wrapper {
+            left: 0;
+            position: absolute;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) .content-wrapper {
+            bottom: 50%;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item:nth-child(even) .content-wrapper {
+            margin-top: 25px;
+            top: 50%;
+        }
+
+        .timeline-item h3 {
+            color: #3182CE; /* App accent color */
+            font-size: 24px;
+        }
+
+        .timeline-item p {
+            color: #4A5568;
+            font-size: 16px;
+        }
+
+        /* Q&A Layout */
+        .qa-layout {
+            text-align: center;
+            width: 100%;
+            align-self: center;
+        }
+
+        .qa-layout h2 {
+            font-size: 80px;
+            margin-bottom: 20px;
+            color: #3182CE; /* App accent color */
+        }
+
+        .qa-layout p {
+            font-size: 22px;
+            color: #2D3748;
+        }
+
+        .qa-layout .contact-info {
+            color: #718096;
+            font-size: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="slide-container full-bg-image" id="slide1" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/15757658966592066416');">
+    <div class="content-overlay">
+        <div class="title-layout">
+            <h1>ダーメイド型単語学習アプリ (Dango)</h1>
+            <p class="subtitle">AIによるパーソナライズ学習の提案</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">競合アプリの課題とポジショニング</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div style="flex-grow: 1.5; text-align: left;">
+                <h3 style="text-align: center;">Dangoのポジショニング</h3>
+                <p class="subtitle-line" style="color: #3182CE;">あなたのレベルに合わせた「辞書」兼「フラッシュカード」</p>
+                <ul>
+                    <li>**AI例文生成**: ユーザーのレベルや好みに合わせた例文を自動生成。</li>
+                    <li>**学習体験の軽さ**: ワンタップで保存、自動で単語帳を構築。</li>
+                </ul>
+            </div>
+            <div style="flex-grow: 1; text-align: left;">
+                <h3 style="text-align: center;">既存アプリの課題</h3>
+                <ul>
+                    <li>**Anki / Quizlet**: SRSに強いが、例文生成は弱く、単語登録が手間。</li>
+                    <li>**Duolingo**: ゲーミフィケーション中心で、単語単体の掘り下げが弱い。</li>
+                    <li>**mikan**: 超高速単語テストが強みだが、例文や音声が固定的。</li>
+                    <li>**LingQ**: リーディング中心であり、フラッシュカード機能は二次的。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Dangoの差別化戦略：2つの柱</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-person-chalkboard"></i></div>
+                <h3>AI × パーソナライズ</h3>
+                <p>ユーザーの目標スコアや興味（例：サッカー、ビジネス）に合わせてAIが最適な例文を生成。**既存アプリが未対応な「好みのテーマ」学習**を実現します。</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>学習体験の「軽さ」</h3>
+                <p>「ワンタップで保存」→「即座に音声再生」→「自動で単語帳作成」というフローで、Ankiのような複雑な初期設定を排除し、ライトユーザー層を取り込みます。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">要件定義：主要機能一覧</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-search"></i> <strong>1. 単語検索 & 保存</strong>
+                    <p>OpenAI API (gpt-4o mini) で意味を取得。DBキャッシュを利用して高速出力。「保存」でマイ単語帳に追加。</p>
+                </li>
+                <li><i class="fa-solid fa-robot"></i> <strong>2. AI例文生成</strong>
+                    <p>目標スコア (TOEIC 500/900点など) やタグ (ビジネス、旅行) に基づき、AIが難易度を調整した例文を自動生成。</p>
+                </li>
+                <li><i class="fa-solid fa-volume-up"></i> <strong>3. 音声読み上げ</strong>
+                    <p>Google Translate API（ブラウザ版）を活用し、生成した例文を即座に音声化。速度や話者選択にも対応。</p>
+                </li>
+                <li><i class="fa-solid fa-database"></i> <strong>4. DBキャッシュ設計</strong>
+                    <p>一度AIが生成した定義・例文はDBに保存し、2回目以降の検索・利用コストを大幅に削減。</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">ユーザー体験（UX）フロー</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>1. 初回設定</h3>
+                    <p>簡単なアンケート（目標スコア・興味）に基づき「学習プラン」を提示。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>2. 単語検索・保存</h3>
+                    <p>単語を検索し、意味を確認。ワンタップで即座に「マイ単語帳」へ追加。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>3. 例文生成</h3>
+                    <p>タグを選択し、AIがユーザーのレベルに合わせた最適な例文を生成・保存。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>4. 音声学習</h3>
+                    <p>「読み上げ」ボタンで、生成された例文の音声を即座に確認し、発音も学習。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">マネタイズ戦略：無料 vs 有料</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>無料ユーザー</h3>
+                <p class="subtitle-line">収益源：広告（バナー/動画）</p>
+                <ul>
+                    <li>広告あり（画面下部のバナー、または生成間の動画）。</li>
+                    <li>AI機能に生成制限あり（例：例文は1日10件まで）。</li>
+                </ul>
+            </div>
+            <div>
+                <h3>有料ユーザー (サブスク)</h3>
+                <p class="subtitle-line">収益源：月額課金 (500円想定)</p>
+                <ul>
+                    <li>広告なし。</li>
+                    <li>AI例文生成、音声再生機能が**無制限**利用可能。</li>
+                    <li>追加のカスタマイズ機能も解放。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">ランニングコスト分析 (AI利用)</h2>
+    <div class="content-area">
+        <div class="two-column highlight-numbers-layout" style="gap: 50px;">
+            <div>
+                <div class="number">0.1<span style="font-size: 80px;">円</span></div>
+                <div class="number-label">例文生成コスト (GPT-4o mini)</div>
+            </div>
+            <div>
+                <h3>AIコストの安全性：赤字ライン</h3>
+                <p>月額課金500円の場合、1ユーザーが月に**5,000例文**以上生成すると赤字になります。これは1日あたり約160例文に相当します。</p>
+                <p style="color: #2D3748; font-weight: 700;">通常の学習ペースではこのラインを超えることはなく、「無制限」での提供はコスト的に安全です。</p>
+                <p style="font-size: 16px; margin-top: 15px;">※単語検索コストはキャッシュ利用により月数十円レベル。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">収益シミュレーション (MAU 1,000人)</h2>
+    <div class="content-area" style="flex-direction: column; justify-content: center;">
+        <div class="chart-container">
+            <div class="bar">
+                <div class="label">サブスク (20% | 200人)</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 75.8%; background-color: #3182CE;">100,000円</div></div>
+            </div>
+            <div class="bar">
+                <div class="label">広告 (80% | 800人)</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 24.2%; background-color: #90CDF4;">32,000円</div></div>
+            </div>
+        </div>
+        <p class="chart-summary">MAU 1,000人（コンバージョン率20%）の場合、月間約132,000円の収益を見込みます。</p>
+    </div>
+</div>
+
+
+<div class="slide-container full-bg-image" id="slide9" style="background-image: url('http://googleusercontent.com/image_collection/image_retrieval/3660808667291334984');">
+    <div class="content-overlay">
+        <h2 style="font-size:60px; color: #3182CE;">中長期戦略：AI学習API事業への展開</h2>
+        <p class="subtitle">AIが生成・キャッシュした**「辞書データ＋例文データ」**をAPIとして他社へ提供し、B2B収益柱を確立。<br>「AI時代のOxford」を目指します。</p>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">実現可能性とロードマップ</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Phase 1 (1年目)</h3>
+                <p>学習者向け辞書アプリとして、個人課金（サブスクリプション）モデルを確立。</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-cloud"></i></div>
+                <h3>Phase 2 (2年目)</h3>
+                <p>英語教材・学習アプリ会社へのAPI提供を開始。B2Bモデルの構築。</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-globe"></i></div>
+                <h3>Phase 3 (3年目)</h3>
+                <p>海外展開＋翻訳AI連携。多言語対応とライセンス収益の最大化。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="slide-container" id="slide11">
+    <div class="qa-layout">
+        <h2>Q&A</h2>
+        <p>ご清聴ありがとうございました。</p>
+    </div>
+</div>
+
+</body>
+</html>
